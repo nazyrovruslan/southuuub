@@ -196,7 +196,20 @@ img { display: block; }
 .scene {z-index:-1;overflow:hidden}
 .river {object-fit:cover}
 .scene canvas {display:block}
-.scene .river, .scene canvas {filter:contrast(1.18) saturate(1.09)}
+/* Grade both render paths, keeping type, icons and buttons neutral. */
+.scene .river, .scene canvas {
+    filter: contrast(1.18) sepia(0) saturate(1.09) brightness(1);
+    transition: filter .75s ease-in-out;
+}
+@media (any-hover: hover) {
+    .hero:has(> .book:hover) .scene :is(.river, canvas) {
+        filter: contrast(1.18) sepia(.46) saturate(1.40) brightness(1.045);
+        transition-duration: .5s;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .scene .river, .scene canvas { transition-property: none; }
+}
 .scene::after {
     content:"";
     background:linear-gradient(180deg,rgba(5,20,45,.28),transparent 25%,transparent 55%,rgba(4,17,28,.26));
