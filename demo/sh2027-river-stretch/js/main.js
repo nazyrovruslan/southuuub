@@ -94,6 +94,28 @@
         if (preview && book) {
             const motion = matchMedia('(prefers-reduced-motion: reduce)');
             let active = false;
+            const canHover = matchMedia('(any-hover: hover)');
+            const river = document.querySelector('.scene .river');
+            function preparePreview() {
+                if (preview.hasAttribute('src')) return;
+                preview.preload = 'auto';
+                preview.src = video.dataset.src;
+            }
+            function warmPreview() {
+                if (canHover.matches && !motion.matches && !navigator.connection?.saveData) {
+                    preparePreview();
+                }
+            }
+            // Give the hero image priority while the booking control is still hidden.
+            if (river && !river.complete) {
+                river.addEventListener('load', warmPreview, {once:true});
+            } else {
+                warmPreview();
+            }
+            canHover.addEventListener('change', warmPreview);
+            function showFrame() {
+                if (active && preview.readyState >= 2) preview.classList.add('is-playing');
+            }
             function stopPreview() {
                 active = false;
                 preview.classList.remove('is-playing');
@@ -102,15 +124,15 @@
             function startPreview(event) {
                 if (event.pointerType === 'touch' || motion.matches || document.hidden) return;
                 active = true;
-                if (!preview.hasAttribute('src')) preview.src = video.dataset.src;
+                preparePreview();
+                showFrame();
                 preview.muted = true;
                 preview.play().catch(function (err) {
                     if (err.name !== 'AbortError') stopPreview();
                 });
             }
-            preview.addEventListener('playing', function () {
-                if (active) preview.classList.add('is-playing');
-            });
+            preview.addEventListener('loadeddata', showFrame);
+            preview.addEventListener('playing', showFrame);
             preview.addEventListener('error', stopPreview);
             book.addEventListener('pointerenter', startPreview);
             book.addEventListener('pointerleave', stopPreview);

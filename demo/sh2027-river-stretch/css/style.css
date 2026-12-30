@@ -199,9 +199,9 @@ img { display: block; }
     object-fit:cover;pointer-events:none;filter:brightness(.78);
     opacity:0;transition:opacity .55s ease-in-out;
 }
-.scene__recap.is-playing {opacity:1}
+.scene__recap.is-playing {opacity:1;transition:opacity .16s ease-out}
 @media (prefers-reduced-motion: reduce) {
-    .scene__recap {transition:none}
+    .scene__recap,.scene__recap.is-playing {transition:none}
 }
 .scene::after {
     content:"";
