@@ -214,11 +214,15 @@ img { display: block; }
 .scene i:last-of-type {left:-5.94%;top:-18.88%;width:23.1%;height:37.75%;background:#1b655a99;filter:blur(6.51vw)}
 .mast,.actions,.actions a,.info,.info>* {display:flex;align-items:center}
 .mast {justify-content:space-between;padding:clamp(8px,2.51svh,32px) var(--pad)}
-.actions {gap:clamp(20px,1.5vw,36px)}
-.actions .bracket,.mast button.bracket {width:clamp(80px,6.94vw,100px);height:50px}
-.actions .bracket:focus-visible,.mast button.bracket:focus-visible {--btn-spread:10px}
+.actions {gap:clamp(24px,3.5vw,56px)}
+.mast .actions .bracket,.mast .menu-toggle {width:50px;height:50px}
+.mast .actions .bracket {--btn-h:50px}
+.mast .actions .bracket::before,.mast .actions .bracket::after {width:12px;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.mast .menu-toggle {display:grid;place-items:center}
+.actions .bracket:focus-visible {--btn-spread:8px}
 @media (any-hover:hover) {
-    .actions .bracket:hover,.mast button.bracket:hover {--btn-spread:10px}
+    .actions .bracket:hover {--btn-spread:8px}
+    .mast .menu-toggle:hover {opacity:.72}
 }
 .actions span,.info br {display:none}
 .mast a,.mast button,.menu nav>* {transition:opacity .2s}
