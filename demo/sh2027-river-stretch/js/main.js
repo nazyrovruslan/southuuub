@@ -2,6 +2,14 @@
     'use strict';
 
 
+    const hero = document.querySelector('.hero');
+    if (hero) {
+        const syncIntro = () => hero.classList.toggle('has-scroll', window.scrollY > 0);
+        syncIntro();
+        window.addEventListener('pageshow', syncIntro);
+        window.addEventListener('scroll', syncIntro, {passive:true});
+    }
+
     /* ---------- 1. настройки ----------
        Ссылки уже стоят в HTML. Чтобы поменять их без правки разметки, перед </body> можно добавить
        <script id="site-config" type="application/json">{"ticketLink": "https://…"}</script>.
