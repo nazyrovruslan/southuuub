@@ -114,7 +114,7 @@
     function setupPattern() {
         const block = document.querySelector('[data-pattern]');
         if (!block) return;
-        const compact = matchMedia('(max-width: 1024px)');
+        const hover = matchMedia('(any-hover: hover)');
         const reduced = matchMedia('(prefers-reduced-motion: reduce)');
         let active, pulseTimer, resetTimer;
         let visible = false;
@@ -139,11 +139,14 @@
             cell.className = 'pattern__cell';
             letter.replaceWith(cell);
             cell.append(letter);
-            cell.addEventListener('mouseenter', () => {
-                if (!compact.matches && !reduced.matches) highlight(cell);
+            cell.addEventListener('pointerenter', event => {
+                if (event.pointerType === 'touch') return;
+                clearInterval(pulseTimer);
+                clearTimeout(resetTimer);
+                highlight(cell);
             });
-            cell.addEventListener('mouseleave', () => {
-                if (!compact.matches) highlight(null);
+            cell.addEventListener('pointerleave', () => {
+                if (active === cell) highlight(null);
             });
             return cell;
         });
@@ -152,7 +155,7 @@
             clearInterval(pulseTimer);
             clearTimeout(resetTimer);
             highlight(null);
-            if (!visible || document.hidden || !compact.matches || reduced.matches) return;
+            if (!visible || document.hidden || hover.matches || reduced.matches) return;
             const pool = cells.filter(cell => cell.getClientRects().length);
             if (!pool.length) return;
             function pulse() {
@@ -163,7 +166,7 @@
             pulseTimer = setInterval(pulse, 1500);
         }
 
-        compact.addEventListener('change', sync);
+        hover.addEventListener('change', sync);
         reduced.addEventListener('change', sync);
         document.addEventListener('visibilitychange', sync);
         new IntersectionObserver(([entry]) => {

@@ -335,11 +335,21 @@ img { display: block; }
 .pattern__grid--mob { display: none; }
 
 .pattern__cell {
+    position: relative;
     display: grid;
     place-items: center;
     width: 50px;
     height: 50px;
     margin: -15px -15.5px;
+}
+/* A wider hover target leaves the original grid and text positions intact. */
+.pattern__cell::before {
+    content: "";
+    position: absolute;
+    inset: -23px clamp(-23px, calc(25px - 4vw), 0px);
+}
+@media (max-width: 1024px) {
+    .pattern__cell::before { inset-inline: clamp(-23px, calc(31px - 9vw), 0px); }
 }
 .pattern__letter {
     width: 20px;
