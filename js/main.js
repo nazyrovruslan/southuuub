@@ -119,18 +119,37 @@
         let active, pulseTimer, resetTimer;
         let visible = false;
 
-        function highlight(cell) {
-            if (active) {
-                active.classList.remove('is-active');
-                active.previousElementSibling?.classList.remove('is-neighbor');
-                active.nextElementSibling?.classList.remove('is-neighbor');
+        // The logo offsets the first row. Match by actual centre rather
+        // than DOM index, without skipping across the slogan or logo.
+        function above(cell) {
+            const row = cell.parentElement;
+            const upper = row.previousElementSibling;
+            if (!upper) return null;
+            const x = cell.getBoundingClientRect().left;
+            const count = row.parentElement.classList.contains('pattern__grid--mob') ? 6 : 12;
+            let distance = row.clientWidth / (count - 1) / 2;
+            let closest = null;
+            for (const candidate of upper.querySelectorAll('.pattern__cell')) {
+                const dx = Math.abs(candidate.getBoundingClientRect().left - x);
+                if (dx < distance) {
+                    closest = candidate;
+                    distance = dx;
+                }
             }
+            return closest;
+        }
+
+        let neighbors = [];
+        function highlight(cell) {
+            active?.classList.remove('is-active');
+            neighbors.forEach(el => el.classList.remove('is-neighbor'));
+            neighbors = [];
             active = cell;
             if (!cell) return;
+            neighbors = [cell.previousElementSibling, cell.nextElementSibling, above(cell)]
+                .filter(el => el?.matches('.pattern__cell'));
             cell.classList.add('is-active');
-            for (const neighbor of [cell.previousElementSibling, cell.nextElementSibling]) {
-                if (neighbor?.matches('.pattern__cell')) neighbor.classList.add('is-neighbor');
-            }
+            neighbors.forEach(el => el.classList.add('is-neighbor'));
         }
 
         // Stable 50px target, independent of the animated image dimensions.
