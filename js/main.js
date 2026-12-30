@@ -1,7 +1,6 @@
 (function () {
     'use strict';
 
-    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* ---------- 1. настройки ----------
        Ссылки уже стоят в HTML. Чтобы поменять их без правки разметки, перед </body> можно добавить
@@ -111,75 +110,66 @@
         };
     })();
 
-    /* ---------- 4. волна букв ----------
-       Буквы под курсором (на телефоне — под пальцем) плавно увеличиваются вместе с соседями
-       и медленно возвращаются. */
-    var WAVE_MAX_SCALE = 2;
-    var WAVE_RADIUS = 1.1;   // радиус влияния в шагах сетки
-    var WAVE_GROW = 0.22;    // скорость увеличения за кадр
-    var WAVE_FADE = 0.06;    // скорость затухания за кадр
-
+    /* ---------- 4. Буквы по логике block-with-u-animate на southhub.ru ---------- */
     function setupPattern() {
-        var block = document.querySelector('[data-pattern]');
-        if (!block || reducedMotion) return;
+        const block = document.querySelector('[data-pattern]');
+        if (!block) return;
+        const compact = matchMedia('(max-width: 1024px)');
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        let active, pulseTimer, resetTimer;
+        let visible = false;
 
-        var letters = [];
-        var centers = [];
-        var current = [];
-        var pitch = 1;
-        var pointer = null;
-        var frame = 0;
+        function highlight(cell) {
+            if (active) {
+                active.classList.remove('is-active');
+                active.previousElementSibling?.classList.remove('is-neighbor');
+                active.nextElementSibling?.classList.remove('is-neighbor');
+            }
+            active = cell;
+            if (!cell) return;
+            cell.classList.add('is-active');
+            for (const neighbor of [cell.previousElementSibling, cell.nextElementSibling]) {
+                if (neighbor?.matches('.pattern__cell')) neighbor.classList.add('is-neighbor');
+            }
+        }
 
-        function measure() {
-            letters = Array.prototype.filter.call(block.querySelectorAll('[data-wave]'), function (el) { return el.offsetParent !== null; });
-            var rect = block.getBoundingClientRect();
-            centers = letters.map(function (el) {
-                var r = el.getBoundingClientRect();
-                return { x: r.left - rect.left + r.width / 2, y: r.top - rect.top + r.height / 2 };
+        // Stable 50px target, independent of the animated image dimensions.
+        const cells = Array.from(block.querySelectorAll('[data-wave]'), letter => {
+            const cell = document.createElement('span');
+            cell.className = 'pattern__cell';
+            letter.replaceWith(cell);
+            cell.append(letter);
+            cell.addEventListener('mouseenter', () => {
+                if (!compact.matches && !reduced.matches) highlight(cell);
             });
-            current = letters.map(function () { return 1; });
-            // шаг сетки берётся по последнему ряду: первый ряд стоит не в сетке
-            var last = centers[centers.length - 1];
-            var sameRow = centers.filter(function (c) { return last && c.y === last.y; }).sort(function (a, b) { return a.x - b.x; });
-            var prev = sameRow[sameRow.length - 2];
-            pitch = last && prev ? last.x - prev.x : 100;
-        }
-
-        function tick() {
-            var moving = false;
-            letters.forEach(function (el, i) {
-                var t = 1;
-                if (pointer) {
-                    var c = centers[i];
-                    var d = Math.hypot((c.x - pointer.x) / pitch, (c.y - pointer.y) / (pitch * 0.9));
-                    t = 1 + (WAVE_MAX_SCALE - 1) * Math.max(0, 1 - d / WAVE_RADIUS);
-                }
-                var speed = t > current[i] ? WAVE_GROW : WAVE_FADE;
-                current[i] += (t - current[i]) * speed;
-                if (Math.abs(t - current[i]) > 0.002) moving = true;
-                else current[i] = t;
-                el.style.transform = current[i] === 1 ? '' : 'scale(' + current[i].toFixed(3) + ')';
+            cell.addEventListener('mouseleave', () => {
+                if (!compact.matches) highlight(null);
             });
-            frame = moving || pointer ? requestAnimationFrame(tick) : 0;
+            return cell;
+        });
+
+        function sync() {
+            clearInterval(pulseTimer);
+            clearTimeout(resetTimer);
+            highlight(null);
+            if (!visible || document.hidden || !compact.matches || reduced.matches) return;
+            const pool = cells.filter(cell => cell.getClientRects().length);
+            if (!pool.length) return;
+            function pulse() {
+                highlight(pool[Math.floor(Math.random() * pool.length)]);
+                resetTimer = setTimeout(() => highlight(null), 500);
+            }
+            pulse();
+            pulseTimer = setInterval(pulse, 1500);
         }
 
-        function start() { if (!frame) frame = requestAnimationFrame(tick); }
-        function setPointer(x, y) {
-            var rect = block.getBoundingClientRect();
-            pointer = { x: x - rect.left, y: y - rect.top };
-            start();
-        }
-        function clearPointer() { pointer = null; start(); }
-        function onTouch(e) { var t = e.touches[0]; if (t) setPointer(t.clientX, t.clientY); }
-
-        measure();
-        window.addEventListener('resize', measure);
-        block.addEventListener('pointermove', function (e) { setPointer(e.clientX, e.clientY); });
-        block.addEventListener('pointerleave', clearPointer);
-        block.addEventListener('touchstart', onTouch, { passive: true });
-        block.addEventListener('touchmove', onTouch, { passive: true });
-        block.addEventListener('touchend', clearPointer);
-        block.addEventListener('touchcancel', clearPointer);
+        compact.addEventListener('change', sync);
+        reduced.addEventListener('change', sync);
+        document.addEventListener('visibilitychange', sync);
+        new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            sync();
+        }).observe(block);
     }
 
     /* ---------- 5. виджет билетов ----------

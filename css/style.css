@@ -317,11 +317,23 @@ img { display: block; }
 
 .pattern__grid--mob { display: none; }
 
+.pattern__cell {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    margin: -15px -15.5px;
+}
 .pattern__letter {
-    width: 19px;
-    height: 20px;
-    transform-origin: 50% 50%;
-    will-change: transform;
+    width: 20px;
+    height: 21px;
+    pointer-events: none;
+    transition: width .5s ease-in-out, height .5s ease-in-out;
+}
+.pattern__cell.is-active .pattern__letter { width: 40px; height: 42px; }
+.pattern__cell.is-neighbor .pattern__letter { width: 30px; height: 31.5px; }
+@media (prefers-reduced-motion: reduce) {
+    .pattern__letter { transition: none; }
 }
 /* логотип занимает одну ячейку: на узких экранах он сжимается, чтобы не наехать на соседнюю букву */
 .pattern__logo { width: min(119px, calc((100vw - var(--u) * 80 - 19px) / 11 - 16px)); height: auto; max-width: none; }
@@ -333,7 +345,7 @@ img { display: block; }
     margin-left: -2px;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1024px) {
     .pattern__grid--desk { display: none; }
     .pattern__grid--mob {
         display: flex;
@@ -345,7 +357,7 @@ img { display: block; }
     .pattern__text { font-size: 14px; text-align: right; margin-left: 0; }
 }
 
-@media (max-width: 1023px) and (min-width: 600px) {
+@media (max-width: 1024px) and (min-width: 600px) {
     .pattern__grid--mob { padding: 80px 32px; }
     .pattern__text { font-size: 18px; }
 }
