@@ -278,7 +278,7 @@ img { display: block; }
     .hero.has-scroll .book::before {--travel:-11px}
     .hero.has-scroll .book::after {--travel:11px}
     .hero .book:is(:hover,:focus-visible)::before,
-    .hero .book:is(:hover,:focus-visible)::after {animation-play-state:paused;--btn-spread:0px}
+    .hero .book:is(:hover,:focus-visible)::after {animation-play-state:paused}
 }
 @keyframes enable-book {from {pointer-events:none} to {pointer-events:auto}}
 @keyframes invite {
