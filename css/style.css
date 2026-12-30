@@ -318,7 +318,7 @@ img { display: block; }
     .info>* {gap:8px;align-items:flex-start}
     .info img {width:18px;height:20px;object-fit:contain;margin-top:.12em}
     .menu .info br {display:block}
-    .hero .info {font-size:min(4.65vw,2.7svh);gap:.7em}
+    .hero .info {font-size:min(4.3vw,2.7svh);gap:.7em}
     .hero .info>* {align-items:center}
     .hero .info img {margin-top:0}
     .menu {display:flex;flex-direction:column;overflow:auto;min-height:0;padding:0 var(--pad) 7svh;background:#08222ad9;backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px)}
