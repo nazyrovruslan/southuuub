@@ -114,23 +114,42 @@
     function setupPattern() {
         const block = document.querySelector('[data-pattern]');
         if (!block) return;
-        const compact = matchMedia('(max-width: 1024px)');
+        const hover = matchMedia('(any-hover: hover)');
         const reduced = matchMedia('(prefers-reduced-motion: reduce)');
         let active, pulseTimer, resetTimer;
         let visible = false;
 
-        function highlight(cell) {
-            if (active) {
-                active.classList.remove('is-active');
-                active.previousElementSibling?.classList.remove('is-neighbor');
-                active.nextElementSibling?.classList.remove('is-neighbor');
+        // The logo offsets the first row. Match by actual centre rather
+        // than DOM index, without skipping across the slogan or logo.
+        function above(cell) {
+            const row = cell.parentElement;
+            const upper = row.previousElementSibling;
+            if (!upper) return null;
+            const x = cell.getBoundingClientRect().left;
+            const count = row.parentElement.classList.contains('pattern__grid--mob') ? 6 : 12;
+            let distance = row.clientWidth / (count - 1) / 2;
+            let closest = null;
+            for (const candidate of upper.querySelectorAll('.pattern__cell')) {
+                const dx = Math.abs(candidate.getBoundingClientRect().left - x);
+                if (dx < distance) {
+                    closest = candidate;
+                    distance = dx;
+                }
             }
+            return closest;
+        }
+
+        let neighbors = [];
+        function highlight(cell) {
+            active?.classList.remove('is-active');
+            neighbors.forEach(el => el.classList.remove('is-neighbor'));
+            neighbors = [];
             active = cell;
             if (!cell) return;
+            neighbors = [cell.previousElementSibling, cell.nextElementSibling, above(cell)]
+                .filter(el => el?.matches('.pattern__cell'));
             cell.classList.add('is-active');
-            for (const neighbor of [cell.previousElementSibling, cell.nextElementSibling]) {
-                if (neighbor?.matches('.pattern__cell')) neighbor.classList.add('is-neighbor');
-            }
+            neighbors.forEach(el => el.classList.add('is-neighbor'));
         }
 
         // Stable 50px target, independent of the animated image dimensions.
@@ -139,11 +158,14 @@
             cell.className = 'pattern__cell';
             letter.replaceWith(cell);
             cell.append(letter);
-            cell.addEventListener('mouseenter', () => {
-                if (!compact.matches && !reduced.matches) highlight(cell);
+            cell.addEventListener('pointerenter', event => {
+                if (event.pointerType === 'touch') return;
+                clearInterval(pulseTimer);
+                clearTimeout(resetTimer);
+                highlight(cell);
             });
-            cell.addEventListener('mouseleave', () => {
-                if (!compact.matches) highlight(null);
+            cell.addEventListener('pointerleave', () => {
+                if (active === cell) highlight(null);
             });
             return cell;
         });
@@ -152,7 +174,7 @@
             clearInterval(pulseTimer);
             clearTimeout(resetTimer);
             highlight(null);
-            if (!visible || document.hidden || !compact.matches || reduced.matches) return;
+            if (!visible || document.hidden || hover.matches || reduced.matches) return;
             const pool = cells.filter(cell => cell.getClientRects().length);
             if (!pool.length) return;
             function pulse() {
@@ -163,7 +185,7 @@
             pulseTimer = setInterval(pulse, 1500);
         }
 
-        compact.addEventListener('change', sync);
+        hover.addEventListener('change', sync);
         reduced.addEventListener('change', sync);
         document.addEventListener('visibilitychange', sync);
         new IntersectionObserver(([entry]) => {

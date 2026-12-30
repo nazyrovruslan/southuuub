@@ -196,7 +196,24 @@ img { display: block; }
 .scene {z-index:-1;overflow:hidden}
 .river {object-fit:cover}
 .scene canvas {display:block}
-.scene::after {content:"";background:url(../assets/img/grain.jpg) repeat;mix-blend-mode:overlay;opacity:.24}
+/* Grade both render paths, keeping type, icons and buttons neutral. */
+.scene .river, .scene canvas {
+    filter: contrast(1.18) sepia(0) saturate(1.09) brightness(1);
+    transition: filter .75s ease-in-out;
+}
+@media (any-hover: hover) {
+    .hero:has(> .book:hover) .scene :is(.river, canvas) {
+        filter: contrast(1.18) sepia(.46) saturate(1.40) brightness(1.045);
+        transition-duration: .5s;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .scene .river, .scene canvas { transition-property: none; }
+}
+.scene::after {
+    content:"";
+    background:linear-gradient(180deg,rgba(5,20,45,.28),transparent 25%,transparent 55%,rgba(4,17,28,.26));
+}
 .scene i {position:absolute}
 .scene i:first-of-type {left:82.81%;top:38.15%;width:22.3%;height:14.56%;background:#18343099;filter:blur(2.6vw)}
 .scene i:nth-of-type(2) {left:0;bottom:0;width:23.4%;height:38.15%;background:#0d1d1b99;filter:blur(6.51vw)}
@@ -243,8 +260,8 @@ img { display: block; }
     .journey {height:max(175svh,750px)}
     .river {object-position:2% center}
     .scene i:first-of-type {left:0;top:77%;width:115%;height:45%;background:#0d1d1b99;filter:blur(14svh)}
-    .scene i:nth-of-type(2) {left:0;top:29.62%;width:100%;height:28%;background:#2e6374;filter:blur(14.8svh)}
-    .scene i:last-of-type {left:0;top:-33.3%;width:115%;height:45%;background:#447052;filter:blur(14.8svh)}
+    .scene i:nth-of-type(2) {left:0;top:29.62%;width:100%;height:28%;background:#0b263e80;filter:blur(14.8svh)}
+    .scene i:last-of-type {left:0;top:-33.3%;width:115%;height:45%;background:#0e304580;filter:blur(14.8svh)}
     .mast {padding:clamp(10px,5.92svh,70px) var(--pad) 0}
     .mast .actions a {display:none}
     .headline {bottom:auto;top:45%;transform:translateY(-50%)}
@@ -318,11 +335,21 @@ img { display: block; }
 .pattern__grid--mob { display: none; }
 
 .pattern__cell {
+    position: relative;
     display: grid;
     place-items: center;
     width: 50px;
     height: 50px;
     margin: -15px -15.5px;
+}
+/* A wider hover target leaves the original grid and text positions intact. */
+.pattern__cell::before {
+    content: "";
+    position: absolute;
+    inset: -23px clamp(-23px, calc(25px - 4vw), 0px);
+}
+@media (max-width: 1024px) {
+    .pattern__cell::before { inset-inline: clamp(-23px, calc(31px - 9vw), 0px); }
 }
 .pattern__letter {
     width: 20px;
