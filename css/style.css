@@ -196,8 +196,7 @@ img { display: block; }
 .scene {z-index:-1;overflow:hidden}
 .river {object-fit:cover}
 .scene canvas {display:block}
-.scene .warmth {mix-blend-mode:hard-light; opacity:.87}
-.scene .river, .scene canvas:not(.warmth) {filter:contrast(1.18) saturate(1.09)}
+.scene .river, .scene canvas {filter:contrast(1.18) saturate(1.09)}
 .scene::after {
     content:"";
     background:linear-gradient(180deg,rgba(5,20,45,.28),transparent 25%,transparent 55%,rgba(4,17,28,.26));
@@ -333,10 +332,10 @@ img { display: block; }
     width: 20px;
     height: 21px;
     pointer-events: none;
-    transition: width .5s ease-in-out, height .5s ease-in-out, filter .5s ease-in-out;
+    transition: width .5s ease-in-out, height .5s ease-in-out;
 }
-.pattern__cell.is-active .pattern__letter { width: 40px; height: 42px; filter: sepia(1) saturate(5) hue-rotate(-22deg) brightness(.98); }
-.pattern__cell.is-neighbor .pattern__letter { width: 30px; height: 31.5px; filter: sepia(.65) saturate(2) hue-rotate(-16deg); }
+.pattern__cell.is-active .pattern__letter { width: 40px; height: 42px; }
+.pattern__cell.is-neighbor .pattern__letter { width: 30px; height: 31.5px; }
 @media (prefers-reduced-motion: reduce) {
     .pattern__letter { transition: none; }
 }
