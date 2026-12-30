@@ -80,6 +80,38 @@
         var reel = document.getElementById('reel');
         if (!reel) return;
         var video = reel.querySelector('video');
+        // Share the full recap URL, but keep the dialog's playback independent.
+        const preview = document.querySelector('.scene__recap');
+        const book = document.querySelector('.hero > .book');
+        if (preview && book) {
+            const motion = matchMedia('(prefers-reduced-motion: reduce)');
+            let active = false;
+            function stopPreview() {
+                active = false;
+                preview.classList.remove('is-playing');
+                preview.pause();
+            }
+            function startPreview(event) {
+                if (event.pointerType === 'touch' || motion.matches || document.hidden) return;
+                active = true;
+                if (!preview.hasAttribute('src')) preview.src = video.dataset.src;
+                preview.muted = true;
+                preview.play().catch(function (err) {
+                    if (err.name !== 'AbortError') stopPreview();
+                });
+            }
+            preview.addEventListener('playing', function () {
+                if (active) preview.classList.add('is-playing');
+            });
+            preview.addEventListener('error', stopPreview);
+            book.addEventListener('pointerenter', startPreview);
+            book.addEventListener('pointerleave', stopPreview);
+            book.addEventListener('pointercancel', stopPreview);
+            book.addEventListener('click', stopPreview);
+            motion.addEventListener('change', stopPreview);
+            document.addEventListener('visibilitychange', stopPreview);
+            window.addEventListener('pagehide', stopPreview);
+        }
         var sound = reel.querySelector('.reel__sound');
         function unmute() {
             if (!video.muted) return;
