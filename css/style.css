@@ -217,7 +217,16 @@ img { display: block; }
 .actions {gap:clamp(24px,3.5vw,56px)}
 .mast .actions .bracket,.mast .menu-toggle {width:50px;height:50px}
 .mast .actions .bracket {--btn-h:50px}
-.mast .actions .bracket::before,.mast .actions .bracket::after {width:12px;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.mast .actions .bracket::before,.mast .actions .bracket::after {
+    width:12px;
+    background:none;
+    mask:none;
+    -webkit-mask:none;
+    border-block:1px solid;
+    clip-path:polygon(0 0,100% 0,100% 46%,0 46%,0 54%,100% 54%,100% 100%,0 100%);
+}
+.mast .actions .bracket::before {border-left:1px solid;border-radius:6px 0 0 6px}
+.mast .actions .bracket::after {border-right:1px solid;border-radius:0 6px 6px 0}
 .mast .menu-toggle {display:grid;place-items:center}
 .actions .bracket:focus-visible {--btn-spread:8px}
 @media (any-hover:hover) {
