@@ -116,75 +116,84 @@
         if (!block) return;
         const hover = matchMedia('(any-hover: hover)');
         const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-        let active, pulseTimer, resetTimer;
-        let visible = false;
+        const letters = Array.from(block.querySelectorAll('[data-wave]'));
+        let points = [], pointer = null, frame = 0, visible = false;
+        let pulseTimer, resetTimer, stepX, stepY;
 
-        // The logo offsets the first row. Match by actual centre rather
-        // than DOM index, without skipping across the slogan or logo.
-        function above(cell) {
-            const row = cell.parentElement;
-            const upper = row.previousElementSibling;
-            if (!upper) return null;
-            const x = cell.getBoundingClientRect().left;
-            const count = row.parentElement.classList.contains('pattern__grid--mob') ? 6 : 12;
-            let distance = row.clientWidth / (count - 1) / 2;
-            let closest = null;
-            for (const candidate of upper.querySelectorAll('.pattern__cell')) {
-                const dx = Math.abs(candidate.getBoundingClientRect().left - x);
-                if (dx < distance) {
-                    closest = candidate;
-                    distance = dx;
-                }
+        // Transform only the glyph. Its unscaled centre stays fixed throughout the wave.
+        function measure() {
+            const rect = block.getBoundingClientRect();
+            const rows = [...block.querySelectorAll('.pattern__row')].filter(row => row.offsetWidth);
+            if (rows.length < 2) return;
+            const full = rows[1].querySelectorAll('[data-wave]');
+            stepX = full[1].offsetLeft - full[0].offsetLeft;
+            stepY = rows[1].offsetTop - rows[0].offsetTop;
+            points = letters.filter(el => el.offsetWidth).map(el => {
+                const r = el.getBoundingClientRect();
+                return {el, x:r.left + r.width/2 - rect.left, y:r.top + r.height/2 - rect.top};
+            });
+            if (pointer) schedule();
+        }
+
+        function wave(x, y) {
+            for (const point of points) {
+                const dx = (point.x - x) / stepX;
+                const dy = (point.y - y) / stepY;
+                const amount = Math.exp(-.82645 * (dx*dx + dy*dy));
+                const value = amount < .001 ? '' : 'scale(' + (1 + amount).toFixed(4) + ')';
+                if (point.el.style.transform !== value) point.el.style.transform = value;
             }
-            return closest;
         }
 
-        let neighbors = [];
-        function highlight(cell) {
-            active?.classList.remove('is-active');
-            neighbors.forEach(el => el.classList.remove('is-neighbor'));
-            neighbors = [];
-            active = cell;
-            if (!cell) return;
-            neighbors = [cell.previousElementSibling, cell.nextElementSibling, above(cell)]
-                .filter(el => el?.matches('.pattern__cell'));
-            cell.classList.add('is-active');
-            neighbors.forEach(el => el.classList.add('is-neighbor'));
+        function clear() {
+            pointer = null;
+            cancelAnimationFrame(frame);
+            frame = 0;
+            block.classList.remove('is-tracking');
+            letters.forEach(el => { el.style.transform = ''; });
         }
 
-        // Stable 50px target, independent of the animated image dimensions.
-        const cells = Array.from(block.querySelectorAll('[data-wave]'), letter => {
-            const cell = document.createElement('span');
-            cell.className = 'pattern__cell';
-            letter.replaceWith(cell);
-            cell.append(letter);
-            cell.addEventListener('pointerenter', event => {
-                if (event.pointerType === 'touch') return;
-                clearInterval(pulseTimer);
-                clearTimeout(resetTimer);
-                highlight(cell);
+        function schedule() {
+            if (frame || !pointer) return;
+            frame = requestAnimationFrame(() => {
+                frame = 0;
+                const rect = block.getBoundingClientRect();
+                const x = pointer.x - rect.left, y = pointer.y - rect.top;
+                if (x < 0 || x > rect.width || y < 0 || y > rect.height) return clear();
+                block.classList.add('is-tracking');
+                wave(x,y);
             });
-            cell.addEventListener('pointerleave', () => {
-                if (active === cell) highlight(null);
-            });
-            return cell;
-        });
-
+        }
+        function track(event) {
+            if (event.pointerType === 'touch') return;
+            clearInterval(pulseTimer);
+            clearTimeout(resetTimer);
+            pointer = {x:event.clientX, y:event.clientY};
+            schedule();
+        }
         function sync() {
             clearInterval(pulseTimer);
             clearTimeout(resetTimer);
-            highlight(null);
-            if (!visible || document.hidden || hover.matches || reduced.matches) return;
-            const pool = cells.filter(cell => cell.getClientRects().length);
-            if (!pool.length) return;
+            if (!visible || document.hidden) return clear();
+            if (hover.matches || reduced.matches || pointer) return;
             function pulse() {
-                highlight(pool[Math.floor(Math.random() * pool.length)]);
-                resetTimer = setTimeout(() => highlight(null), 500);
+                if (!points.length) return;
+                const point = points[Math.floor(Math.random() * points.length)];
+                wave(point.x,point.y);
+                resetTimer = setTimeout(clear, 500);
             }
             pulse();
             pulseTimer = setInterval(pulse, 1500);
         }
 
+        measure();
+        new ResizeObserver(measure).observe(block);
+        block.addEventListener('pointerenter', track);
+        block.addEventListener('pointermove', track);
+        block.addEventListener('pointerleave', clear);
+        block.addEventListener('pointercancel', clear);
+        window.addEventListener('scroll', schedule, {passive:true});
+        window.addEventListener('blur', clear);
         hover.addEventListener('change', sync);
         reduced.addEventListener('change', sync);
         document.addEventListener('visibilitychange', sync);
