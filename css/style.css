@@ -352,7 +352,7 @@ img { display: block; }
     transform-origin: center;
     transition: transform .95s cubic-bezier(.16,.76,.32,1);
 }
-.pattern.is-tracking .pattern__letter { transition: transform .12s ease-out; }
+.pattern.is-tracking .pattern__letter { transition: transform .075s ease-out; }
 @media (prefers-reduced-motion: reduce) {
     .pattern .pattern__letter, .pattern.is-tracking .pattern__letter { transition:none; }
 }

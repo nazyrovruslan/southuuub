@@ -158,8 +158,12 @@
             const rows = [...block.querySelectorAll('.pattern__row')].filter(row => row.offsetWidth);
             if (rows.length < 2) return;
             const full = rows[1].querySelectorAll('[data-wave]');
-            stepX = full[1].offsetLeft - full[0].offsetLeft;
-            stepY = rows[1].offsetTop - rows[0].offsetTop;
+            const centerX = el => {
+                const b = el.getBoundingClientRect();
+                return b.left + b.width / 2;
+            };
+            stepX = centerX(full[1]) - centerX(full[0]);
+            stepY = rows[1].getBoundingClientRect().top - rows[0].getBoundingClientRect().top;
             points = letters.filter(el => el.offsetWidth).map(el => {
                 const r = el.getBoundingClientRect();
                 return {el, x:r.left + r.width/2 - rect.left, y:r.top + r.height/2 - rect.top};
@@ -168,10 +172,17 @@
         }
 
         function wave(x, y) {
+            // Keep the peak constant across cell boundaries, including four-way crossings.
+            // Limit compensation in the larger gaps occupied by the logo and caption.
+            let nearest = .55;
             for (const point of points) {
                 const dx = (point.x - x) / stepX;
                 const dy = (point.y - y) / stepY;
-                const amount = Math.exp(-.82645 * (dx*dx + dy*dy));
+                point.distance2 = dx*dx + dy*dy;
+                nearest = Math.min(nearest, point.distance2);
+            }
+            for (const point of points) {
+                const amount = Math.exp(-.82645 * (point.distance2 - nearest));
                 const value = amount < .001 ? '' : 'scale(' + (1 + amount).toFixed(4) + ')';
                 if (point.el.style.transform !== value) point.el.style.transform = value;
             }
