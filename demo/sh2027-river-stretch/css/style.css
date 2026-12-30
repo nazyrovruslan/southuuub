@@ -192,17 +192,16 @@ img { display: block; }
 .scene canvas {display:block}
 /* Grade both render paths, keeping type, icons and buttons neutral. */
 .scene .river, .scene canvas {
-    filter: contrast(1.18) sepia(0) saturate(1.09) brightness(1);
-    transition: filter .75s ease-in-out;
+    filter: contrast(1.18) saturate(1.09);
 }
-@media (any-hover: hover) {
-    .hero:has(> .book:hover) .scene :is(.river, canvas) {
-        filter: contrast(1.18) sepia(.46) saturate(1.40) brightness(1.045);
-        transition-duration: .5s;
-    }
+.scene__recap {
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;pointer-events:none;filter:brightness(.78);
+    opacity:0;transition:opacity .55s ease-in-out;
 }
+.scene__recap.is-playing {opacity:1}
 @media (prefers-reduced-motion: reduce) {
-    .scene .river, .scene canvas { transition-property: none; }
+    .scene__recap {transition:none}
 }
 .scene::after {
     content:"";
@@ -214,11 +213,24 @@ img { display: block; }
 .scene i:last-of-type {left:-5.94%;top:-18.88%;width:23.1%;height:37.75%;background:#1b655a99;filter:blur(6.51vw)}
 .mast,.actions,.actions a,.info,.info>* {display:flex;align-items:center}
 .mast {justify-content:space-between;padding:clamp(8px,2.51svh,32px) var(--pad)}
-.actions {gap:clamp(20px,1.5vw,36px)}
-.actions .bracket,.mast button.bracket {width:clamp(80px,6.94vw,100px);height:50px}
-.actions .bracket:focus-visible,.mast button.bracket:focus-visible {--btn-spread:10px}
+.actions {gap:clamp(24px,3.5vw,56px)}
+.mast .actions .bracket,.mast .menu-toggle {width:50px;height:50px}
+.mast .actions .bracket {--btn-h:50px}
+.mast .actions .bracket::before,.mast .actions .bracket::after {
+    width:12px;
+    background:none;
+    mask:none;
+    -webkit-mask:none;
+    border-block:1px solid;
+    clip-path:polygon(0 0,100% 0,100% 46%,0 46%,0 54%,100% 54%,100% 100%,0 100%);
+}
+.mast .actions .bracket::before {border-left:1px solid;border-radius:6px 0 0 6px}
+.mast .actions .bracket::after {border-right:1px solid;border-radius:0 6px 6px 0}
+.mast .menu-toggle {display:grid;place-items:center}
+.actions .bracket:focus-visible {--btn-spread:8px}
 @media (any-hover:hover) {
-    .actions .bracket:hover,.mast button.bracket:hover {--btn-spread:10px}
+    .actions .bracket:hover {--btn-spread:8px}
+    .mast .menu-toggle:hover {opacity:.72}
 }
 .actions span,.info br {display:none}
 .mast a,.mast button,.menu nav>* {transition:opacity .2s}
@@ -333,33 +345,16 @@ img { display: block; }
 
 .pattern__grid--mob { display: none; }
 
-.pattern__cell {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 50px;
-    height: 50px;
-    margin: -15px -15.5px;
-}
-/* A wider hover target leaves the original grid and text positions intact. */
-.pattern__cell::before {
-    content: "";
-    position: absolute;
-    inset: -23px clamp(-23px, calc(25px - 4vw), 0px);
-}
-@media (max-width: 1024px) {
-    .pattern__cell::before { inset-inline: clamp(-23px, calc(31px - 9vw), 0px); }
-}
 .pattern__letter {
     width: 20px;
     height: 21px;
     pointer-events: none;
-    transition: width .5s ease-in-out, height .5s ease-in-out;
+    transform-origin: center;
+    transition: transform .95s cubic-bezier(.16,.76,.32,1);
 }
-.pattern__cell.is-active .pattern__letter { width: 40px; height: 42px; }
-.pattern__cell.is-neighbor .pattern__letter { width: 30px; height: 31.5px; }
+.pattern.is-tracking .pattern__letter { transition: transform .12s ease-out; }
 @media (prefers-reduced-motion: reduce) {
-    .pattern__letter { transition: none; }
+    .pattern .pattern__letter, .pattern.is-tracking .pattern__letter { transition:none; }
 }
 /* логотип занимает одну ячейку: на узких экранах он сжимается, чтобы не наехать на соседнюю букву */
 .pattern__logo { width: min(119px, calc((100vw - var(--u) * 80 - 19px) / 11 - 16px)); height: auto; max-width: none; }
