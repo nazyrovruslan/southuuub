@@ -4,106 +4,51 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#000000">
-    <title>South HUB 2027 — кэмп для C-level в технологиях</title>
-    <meta name="description" content="South HUB 2027 — кэмп для C-level в технологиях. 9–13 июня 2027. Масштаб идей, людей и тёплых связей.">
+    <title>South HUB 2027 — Парадоксы C-level в IT</title>
+    <meta name="description" content="South HUB 2027 — Парадоксы C-level в IT. 23–27 июня 2027. Масштаб идей, людей и тёплых связей.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="South HUB 2027 — кэмп для C-level в технологиях">
-    <meta property="og:description" content="9–13 июня 2027. Масштаб идей, людей и тёплых связей.">
-    <!-- соцсети и Telegram берут картинку только по полному адресу: при выкладке замените og.jpg на https://<домен>/<папка>/og.jpg -->
-    <meta property="og:image" content="og.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:title" content="South HUB 2027 — Парадоксы C-level в IT">
+    <meta property="og:description" content="23–27 июня 2027. Масштаб идей, людей и тёплых связей.">
+    <!-- соцсети и Telegram берут картинку только по полному адресу: при выкладке замените assets/img/river.jpg на https://<домен>/<папка>/assets/img/river.jpg -->
+    <meta property="og:image" content="assets/img/river.jpg">
+    <meta property="og:image:width" content="1920">
+    <meta property="og:image:height" content="1081">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="og.jpg">
+    <meta name="twitter:image" content="assets/img/river.jpg">
     <link rel="icon" href="favicon.ico">
     <link rel="preload" href="assets/fonts/Mont-Book.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
-    <!-- без JS элементы первого экрана, которые проявляются по скроллу, видны сразу -->
-    <noscript><style>[data-reveal]{opacity:1!important;filter:none!important;translate:none!important}</style></noscript>
-    <script src="js/main.js" defer></script>
+    <script defer src="js/pixel-stretch.js"></script>
+    <script defer src="js/river.js"></script>
+    <script defer src="js/main.js"></script>
 </head>
 <body>
 <main>
-    <div class="hero-scroll" data-hero-scroll>
-        <div class="hero__track">
-            <div class="hero__bg" aria-hidden="true">
-                <picture>
-                    <source media="(orientation: portrait)" srcset="assets/img/hero-mobile.webp" type="image/webp">
-                    <source srcset="assets/img/hero.webp" type="image/webp">
-                    <img src="assets/img/hero.jpg" alt="" fetchpriority="high">
-                </picture>
-                <!-- адреса видео: горизонтальное и вертикальное, скрипт выбирает по ориентации экрана -->
-                <video data-hero-video data-src="assets/video/hero.mp4" data-src-portrait="assets/video/hero-mobile.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
-            </div>
+  <div class="journey">
+    <section class="hero">
+        <div class="scene" aria-hidden="true">
+            <img class="river" src="assets/img/river.jpg" alt="" fetchpriority="high">
+            <canvas></canvas>
+            <i></i><i></i><i></i>
         </div>
-        <section class="hero" data-hero>
-
-            <header class="nav">
-                <a href="https://southhub.ru/" data-link="siteLink" class="nav__logo" aria-label="South HUB">
-                    <img src="assets/icons/logo.svg" width="178" height="20" alt="SOUTHUUUB">
-                </a>
-
-                <div class="nav__right">
-                    <nav class="nav__links">
-                        <a href="https://t.me/southhub_com" data-link="askLink" target="_blank" rel="noopener" class="link-arrow">Задать вопрос</a>
-                    </nav>
-                    <div class="nav__actions">
-                        <a href="https://lk.southhub.ru/accounts/login/" data-link="loginLink" target="_blank" rel="noopener" class="btn nav__login">Войти</a>
-                        <a href="https://t.me/+Up2b6jqa30xhYzMy?utm_source=SB&amp;utm_medium=landing&amp;utm_campaign=invite" data-link="telegramInviteLink" target="_blank" rel="noopener" class="corners tg-box" aria-label="Telegram">
-                            <i></i><i></i><i></i><i></i>
-                            <img src="assets/icons/tg-plane.svg" width="23" height="19" alt="">
-                        </a>
-                    </div>
-                </div>
-
-                <button class="nav__burger" type="button" aria-label="Открыть меню" aria-haspopup="dialog" data-open="menu">
-                    <img src="assets/icons/burger.svg" width="50" height="14" alt="">
-                </button>
-            </header>
-
-            <div class="stage">
-                <h1 class="title">
-                    <span class="title__line title__line--1"><span class="w" data-reveal="1">South</span> <span class="w" data-reveal="1">HUB</span></span>
-                    <span class="title__line title__line--2">
-                        <span class="title__desk"><span class="w" data-reveal="1">Кэмп</span> <span class="w" data-reveal="1">для</span> <span class="w" data-reveal="1">C-level</span></span>
-                        <span class="title__mob"><span class="w" data-reveal="1">Кэмп</span></span>
-                        <a href="https://lk.southhub.ru/" data-link="ticketLink" target="_blank" rel="noopener" class="btn btn--solid hero__cta hero__cta--desk" data-reveal="3">Купить билет</a>
-                    </span>
-                    <span class="title__line title__line--mob"><span class="w" data-reveal="1">для</span> <span class="w" data-reveal="1">C-level</span></span>
-                    <span class="title__line title__line--3"><span class="w" data-reveal="1">в</span> <span class="w" data-reveal="1">технологиях</span></span>
-                </h1>
-
-                <button type="button" class="hero__lead" aria-haspopup="dialog" data-open="about" data-reveal="2">
-                    <span class="hero__lead-text">От тёплых связей к большим совместным проектам. Масштаб людей и идей, объединённых созиданием.</span>
-                    <span class="hero__lead-badge"><img src="assets/icons/menu-arrow.svg" width="18" height="18" alt="" class="hero__lead-arrow"></span>
-                </button>
-
-                <div class="hero__bottom">
-                    <a href="https://lk.southhub.ru/" data-link="ticketLink" target="_blank" rel="noopener" class="btn btn--solid hero__cta hero__cta--mob" data-reveal="3">Купить билет</a>
-
-                    <!-- плашка с датой открывает создание события в Google Календаре (весь день, конец не включается) -->
-                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=South+HUB+2027&amp;dates=20270609%2F20270614&amp;details=South+HUB+2027+%E2%80%94+%D0%BA%D1%8D%D0%BC%D0%BF+%D0%B4%D0%BB%D1%8F+C-level+%D0%B2+%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%D1%85.+https%3A%2F%2Fsouthhub.ru" target="_blank" rel="noopener" class="chip chip--link" aria-label="Добавить South HUB 2027 в Google Календарь" data-reveal="4">
-                        <img src="assets/icons/date.svg" width="20" height="17" alt="" class="chip__icon">
-                        <time datetime="2027-06-09">09–13 июня, 2027</time>
-                    </a>
-
-                    <button type="button" class="card" aria-haspopup="dialog" data-open="reel" data-reveal="5">
-                        <span class="card__thumb">
-                            <video src="assets/video/recap-2026-preview.mp4" poster="assets/img/recap-2026.webp" muted loop autoplay playsinline preload="metadata" disablepictureinpicture aria-hidden="true"></video>
-                            <span class="card__play">
-                                <img src="assets/icons/play.svg" width="30" height="30" alt="">
-                            </span>
-                        </span>
-                        <span class="card__body">
-                            <span class="card__title">Как прошёл<br class="card__br"> South HUB'2026</span>
-                            <img src="assets/icons/arrow.svg" width="11" height="11" alt="" class="card__arrow">
-                        </span>
-                    </button>
-                </div>
-            </div>
-        </section>
-    </div>
-
+        <header class="mast"><a href="https://southhub.ru/" data-link="siteLink"><img src="assets/icons/logo.svg" width="178" height="20" alt="South HUB"></a>
+          <div class="actions">
+            <a href="https://lk.southhub.ru/accounts/login/" data-link="loginLink" aria-label="Войти" target="_blank" rel="noopener"><img src="assets/icons/person.svg" alt=""><span>Войти</span></a>
+            <a href="https://t.me/+Up2b6jqa30xhYzMy?utm_source=SB&amp;utm_medium=landing&amp;utm_campaign=invite" data-link="telegramInviteLink" target="_blank" rel="noopener" aria-label="Telegram"><img src="assets/icons/plane.svg" alt=""></a>
+            <button type="button" data-open="menu" aria-haspopup="dialog" aria-controls="menu" aria-label="Открыть меню"><img src="assets/icons/open.svg" alt=""></button>
+          </div>
+        </header>
+        <div class="headline">
+            <p>Масштаб идей, людей и тёплых связей</p>
+            <h1>Парадоксы<br>C-level в IT</h1>
+        </div>
+        <div class="info">
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=South+HUB+2027+—+Парадоксы+C-level+в+IT&amp;dates=20270623%2F20270628&amp;location=Парк-отель+Конаково+Ривер+Клаб" target="_blank" rel="noopener" aria-label="Добавить 23–27 июня 2027 в Google Календарь"><img src="assets/icons/calendar.svg" alt=""><time datetime="2027-06-23">23 – 27 июня, 2027</time></a>
+            <span><img src="assets/icons/pin.svg" alt=""><span>Парк-отель <br>«Конаково Ривер Клаб»</span></span>
+        </div>
+        <a href="https://lk.southhub.ru/" data-link="ticketLink" target="_blank" rel="noopener" class="book">Забронировать билет</a>
+    </section>
+  </div>
     <!-- Чёрный блок с буквами U, как на southhub.ru: буквы под курсором (на телефоне — под пальцем) увеличиваются -->
     <section class="pattern" data-pattern aria-label="Масштаб идей, людей и тёплых связей">
             <div class="pattern__grid pattern__grid--desk">
@@ -285,59 +230,23 @@
     </footer>
 </main>
 
-<!-- Мобильное меню -->
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню" tabindex="-1" hidden>
-    <div class="menu__head">
-        <img src="assets/icons/logo.svg" width="178" height="20" alt="SOUTHUUUB">
-        <button type="button" class="menu__close" aria-label="Закрыть меню" data-close>
-            <img src="assets/icons/close.svg" width="18" height="18" alt="">
-        </button>
-    </div>
-    <nav class="menu__links">
-        <a href="https://t.me/southhub_com" data-link="askLink" target="_blank" rel="noopener">
-            Задать вопрос
-            <img src="assets/icons/menu-arrow.svg" width="18" height="18" alt="">
-        </a>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню" tabindex="-1" data-backdrop hidden>
+    <header class="mast"><a href="https://southhub.ru/" data-link="siteLink"><img src="assets/icons/logo.svg" width="178" height="20" alt="South HUB"></a>
+      <button data-close aria-label="Закрыть меню"><img src="assets/icons/shut.svg" alt=""></button>
+    </header>
+    <nav>
+        <a href="https://southhub.ru/snowbase/" data-link="snowLink" target="_blank" rel="noopener">Snow BASE'2027</a>
+        <a href="https://t.me/southhub_com" data-link="askLink" target="_blank" rel="noopener">Получить консультацию</a>
+        <button data-open="reel" aria-haspopup="dialog">Как прошёл South HUB'2026</button>
     </nav>
-    <div class="menu__bottom">
-        <a href="https://lk.southhub.ru/" data-link="ticketLink" target="_blank" rel="noopener" class="btn btn--solid menu__cta">Купить билет</a>
-        <div class="menu__row">
-            <a href="https://lk.southhub.ru/accounts/login/" data-link="loginLink" target="_blank" rel="noopener" class="btn nav__login">Войти</a>
-            <a href="https://t.me/+Up2b6jqa30xhYzMy?utm_source=SB&amp;utm_medium=landing&amp;utm_campaign=invite" data-link="telegramInviteLink" target="_blank" rel="noopener" class="corners tg-box" aria-label="Telegram">
-                <i></i><i></i><i></i><i></i>
-                <img src="assets/icons/tg-plane.svg" width="23" height="19" alt="">
-            </a>
+    <div class="info">
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=South+HUB+2027+—+Парадоксы+C-level+в+IT&amp;dates=20270623%2F20270628&amp;location=Парк-отель+Конаково+Ривер+Клаб" target="_blank" rel="noopener" aria-label="Добавить 23–27 июня 2027 в Google Календарь"><img src="assets/icons/calendar.svg" alt=""><time datetime="2027-06-23">23 – 27 июня, 2027</time></a>
+            <span><img src="assets/icons/pin.svg" alt=""><span>Парк-отель <br>«Конаково Ривер Клаб»</span></span>
         </div>
-    </div>
+    <a href="https://lk.southhub.ru/" data-link="ticketLink" target="_blank" rel="noopener" class="book">Забронировать билет</a>
+    <div class="actions"><a href="https://lk.southhub.ru/accounts/login/" data-link="loginLink" aria-label="Войти" target="_blank" rel="noopener"><img src="assets/icons/person.svg" alt=""><span>Войти</span></a>
+            <a href="https://t.me/+Up2b6jqa30xhYzMy?utm_source=SB&amp;utm_medium=landing&amp;utm_campaign=invite" data-link="telegramInviteLink" target="_blank" rel="noopener" aria-label="Telegram"><img src="assets/icons/plane.svg" alt=""></a></div>
 </div>
-
-<!-- Попап с полным текстом о кэмпе: открывается по подводке на первом экране -->
-<div class="about" id="about" role="dialog" aria-modal="true" aria-labelledby="about-title" tabindex="-1" data-backdrop hidden>
-    <article class="about__panel">
-        <button type="button" class="corners about__close" aria-label="Закрыть" data-close>
-            <i></i><i></i><i></i><i></i>
-            <img src="assets/icons/close-thin.svg" width="14" height="14" alt="">
-        </button>
-
-        <h2 id="about-title" class="about__title">South HUB Camp 2027<span>Coworking</span></h2>
-
-        <div class="about__text">
-            <p class="about__accent">В прошлом году мы мечтали вместе. В этом — создаём вместе.</p>
-            <p>SOUTH HUB — масштаб людей, идей и тёплых связей.</p>
-            <p>Сообщество, построенное на философии нетворминга. Здесь знакомства перерастают в доверие, доверие — в партнёрства, а идеи — в совместные проекты.</p>
-            <p>
-                В этом году мы делаем следующий шаг.<br>
-                От общей мечты — к совместному созиданию.<br>
-                Объединяем лидеров, команды, корпорации и страны, чтобы не просто обсуждать будущее, а создавать его вместе.
-            </p>
-            <p>SOUTH HUB CAMP 2027 — COWORKING.</p>
-            <p class="about__accent">Будущее создаётся между нами.</p>
-        </div>
-
-        <a href="https://lk.southhub.ru/" data-link="ticketLink" target="_blank" rel="noopener" class="btn btn--solid about__cta">Купить билет</a>
-    </article>
-</div>
-
 <!-- Ролик «Как прошёл South HUB'2026»: стартует без звука, звук включается кнопкой или нажатием на видео -->
 <div class="reel" id="reel" role="dialog" aria-modal="true" aria-label="Как прошёл South HUB'2026" tabindex="-1" data-backdrop hidden>
     <button type="button" class="corners reel__close" aria-label="Закрыть" data-close>
