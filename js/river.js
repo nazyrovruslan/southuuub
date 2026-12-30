@@ -73,15 +73,18 @@
         last = p;
         try {
             if (resized) fit();
-            const t = p*p*(3-2*p);
-            const y = 31.68060874938965 + 44*t;
-            const radius = 648.2078857421875 * photo.height/(mobile?844:996) + .44*t*photo.height;
+            const t = p * (1 + p - p * p);
+            const y = 75.68060874938965 * t;
+            const radius = t * photo.height * (mobile ? 1.21 : 1.09);
             if (gpu) {
                 const {frame,device,context} = gpu;
                 frame.params = {falloff:6,offset:-100,smoothness:17,transform:{x:50,y,radius,angle:-90}};
                 frame.output = context.getCurrentTexture();
                 pixelStretch.render(device,frame);
-            } else if (ctx) fallback(y*photo.height/100,radius);
+            } else if (ctx) {
+                if (p === 0) ctx.drawImage(photo,0,0,photo.width,photo.height,0,0,photo.width,photo.height);
+                else fallback(y*photo.height/100,radius);
+            }
         } catch (error) {
             if (gpu) useCanvas();
             else throw error;
